@@ -1,0 +1,20 @@
+# splash.yaml
+
+flutter_native_splash:
+  # Light theme settings
+  color: "#ffffff"
+  image: assets/splash/test.png
+
+  # Dark theme settings
+  color_dark: "#000000"
+  image_dark: assets/splash/test.png
+
+  # Platform-specific layout
+  android_gravity: center
+  ios_content_mode: scaleAspectFill
+  fill: true # Fills screen for older Android versions
+
+  # Enable for all platforms
+  android: true
+  ios: true
+  web: true
