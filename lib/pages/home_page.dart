@@ -115,7 +115,11 @@ class _HomePageState extends State<HomePage> {
                         children: List.generate(
                           categories.length,
                           (index) => InkWell(
-                            onTap: () {},
+                            onTap: () {
+                              final filteritems = fashionmodel
+                                  .where((item) =>
+                                      item.category.toLowerCase() == categories[index].name.toLowerCase()).toList();
+                            },
                             child: Container(
                               margin: const EdgeInsets.only(right: 10),
                               child: Column(
