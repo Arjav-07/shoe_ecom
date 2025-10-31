@@ -16,6 +16,7 @@ dependencies:
   carousel_slider: ^4.2.1
   http: ^1.2.0
   provider: ^6.0.6   # Updated to latest null-safe version
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:

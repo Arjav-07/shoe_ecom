@@ -6,6 +6,7 @@ import 'package:demoo/widgets/banner.dart';
 import 'package:demoo/widgets/suggested_item.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:demoo/pages/cart_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -37,38 +38,44 @@ class _HomePageState extends State<HomePage> {
                   ),
 
                   /// Shopping cart with badge
-                  Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      const Icon(
-                        Iconsax.shopping_bag,
-                        size: 28,
-                      ),
-                      Positioned(
-                        right: -3,
-                        top: -5,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: const BoxDecoration(
-                            color: Colors.red,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Center(
-                            child: Text(
-                              "3",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12,
+                  InkWell(
+                    onTap: () {
+                       Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const CartPage()),
+                      );
+                    },
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        const Icon(
+                          Iconsax.shopping_bag,
+                          size: 28,
+                        ),
+                        Positioned(
+                          right: -3,
+                          top: -5,
+                          child: Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: const BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Center(
+                              child: Text(
+                                cartItems.length.toString(), // Dynamic cart count
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-
-                  //--------------------------
                 ],
               ),
             ),
@@ -119,6 +126,7 @@ class _HomePageState extends State<HomePage> {
                               final filteritems = fashionmodel
                                   .where((item) =>
                                       item.category.toLowerCase() == categories[index].name.toLowerCase()).toList();
+                              print('Filtering for ${categories[index].name}. Found ${filteritems.length} items.');
                             },
                             child: Container(
                               margin: const EdgeInsets.only(right: 10),

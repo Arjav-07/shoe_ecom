@@ -1,4 +1,7 @@
 import 'package:demoo/pages/home_page.dart';
+import 'package:demoo/pages/order_page.dart';
+import 'package:demoo/pages/setting_page.dart';
+import 'package:demoo/pages/search_page.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
@@ -15,7 +18,9 @@ class _Navbar extends State<Navbar> {
 
   final List<Widget> pages = [
     const HomePage(),
-    const Scaffold(),
+    const SearchPage(),
+    const OrderPage(),
+    const SettingsPage(),
 ];
 
 
@@ -25,10 +30,8 @@ class _Navbar extends State<Navbar> {
       backgroundColor: Colors.white,
       
       bottomNavigationBar: BottomNavigationBar(
-        // --- Here is the property in use ---
         unselectedItemColor: Colors.black38,
         selectedItemColor: Colors.black,
-
 
         type: BottomNavigationBarType.fixed,
         
@@ -40,13 +43,14 @@ class _Navbar extends State<Navbar> {
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Iconsax.home),label: 'Home',),
           BottomNavigationBarItem(icon: Icon(Icons.search),label: 'Search',),
-          BottomNavigationBarItem(icon: Icon(Iconsax.notification),label: 'Notification',),
+          // Changed icon to better represent Orders/Shipping
+          BottomNavigationBarItem(icon: Icon(Iconsax.box),label: 'Orders',), 
           BottomNavigationBarItem(icon: Icon(Icons.person_outline),label: 'Profile',),
         ],
-        currentIndex: 0,
+        currentIndex: selectedIndex,
         onTap: (index) {
           setState(() {
-            selectedIndex = index; // Use setState and the 'index' parameter
+            selectedIndex = index;
             });
           },
       ),

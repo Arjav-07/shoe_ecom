@@ -1,4 +1,3 @@
-
 import 'package:demoo/Utils/Color.dart';
 import 'package:demoo/models/model.dart';
 import 'package:flutter/material.dart';
@@ -44,9 +43,9 @@ class SuggestedItem extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              "Puma  ", // Replace with dynamic brand if available
-              style: const TextStyle(
+            const Text(
+              "Puma  ",
+              style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: Colors.grey,
               ),

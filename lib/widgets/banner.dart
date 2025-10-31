@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 class BannerModel {
@@ -18,7 +17,6 @@ class BannerModel {
   });
 }
 
-// Here is the main StatefulWidget for the carousel.
 class MyBanner extends StatefulWidget {
   const MyBanner({super.key});
 
@@ -27,24 +25,23 @@ class MyBanner extends StatefulWidget {
 }
 
 class _MyBanner extends State<MyBanner> {
-  // A list of banner data. You can easily add or remove items here.
   final List<BannerModel> _bannerData = [
     BannerModel(
-      imagePath: "assets/images/girl.png", // Make sure this path is correct in your pubspec.yaml
+      imagePath: "assets/images/girl.png", 
       title: "NEW COLLECTIONS",
       discount: "20",
       subtitle: "OFF",
-      backgroundColor: const Color(0xFFE3E3E3), // Example color
+      backgroundColor: const Color(0xFFE3E3E3), 
     ),
     BannerModel(
-      imagePath: "assets/images/girl1.png", // Example for a second banner
+      imagePath: "assets/images/girl1.png", 
       title: "WINTER SALE",
       discount: "50",
       subtitle: "OFF",
       backgroundColor: const Color(0xFFD4E5F4),
     ),
     BannerModel(
-      imagePath: "assets/images/girl3.png", // Example for a third banner
+      imagePath: "assets/images/girl3.png",
       title: "FLASH DEAL",
       discount: "35",
       subtitle: "OFF",
@@ -52,7 +49,6 @@ class _MyBanner extends State<MyBanner> {
     ),
   ];
 
-  // State for tracking the current page and controller for the PageView
   late final PageController _pageController;
   int _currentPage = 0;
   Timer? _timer;
@@ -66,13 +62,11 @@ class _MyBanner extends State<MyBanner> {
 
   @override
   void dispose() {
-    // Important: dispose of controllers and timers to prevent memory leaks
     _timer?.cancel();
     _pageController.dispose();
     super.dispose();
   }
 
-  // This function starts the automatic scrolling
   void _startAutoScroll() {
     _timer = Timer.periodic(const Duration(seconds: 5), (timer) {
       if (_currentPage < _bannerData.length - 1) {
@@ -80,7 +74,6 @@ class _MyBanner extends State<MyBanner> {
       } else {
         _currentPage = 0;
       }
-      // Animate to the next page
       _pageController.animateToPage(
         _currentPage,
         duration: const Duration(milliseconds: 400),
@@ -98,7 +91,6 @@ class _MyBanner extends State<MyBanner> {
       child: Stack(
         alignment: Alignment.bottomCenter,
         children: [
-          // The PageView that allows swiping between banners
           PageView.builder(
             controller: _pageController,
             itemCount: _bannerData.length,
@@ -108,11 +100,9 @@ class _MyBanner extends State<MyBanner> {
               });
             },
             itemBuilder: (context, index) {
-              // We pass the data for the current banner to our stateless banner widget
               return _SingleBanner(banner: _bannerData[index]);
             },
           ),
-          // The page indicators at the bottom
           Positioned(
             bottom: 10.0,
             child: Row(
@@ -137,8 +127,6 @@ class _MyBanner extends State<MyBanner> {
   }
 }
 
-// This is your original banner, refactored to be a reusable widget.
-// It now accepts a `BannerModel` to display dynamic content.
 class _SingleBanner extends StatelessWidget {
   final BannerModel banner;
   const _SingleBanner({required this.banner});
@@ -147,7 +135,6 @@ class _SingleBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return Container(
-      // The container takes its color from the banner model
       color: banner.backgroundColor,
       child: Padding(
         padding: const EdgeInsets.only(left: 27),
@@ -158,7 +145,7 @@ class _SingleBanner extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  banner.title, // Dynamic text
+                  banner.title,
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -170,7 +157,7 @@ class _SingleBanner extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      banner.discount, // Dynamic text
+                      banner.discount,
                       style: const TextStyle(
                         fontSize: 40,
                         height: 1,
@@ -192,7 +179,7 @@ class _SingleBanner extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            banner.subtitle, // Dynamic text
+                            banner.subtitle,
                             style: const TextStyle(
                               fontSize: 10,
                               letterSpacing: -1.5,
@@ -208,9 +195,7 @@ class _SingleBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 MaterialButton(
-                  onPressed: () {
-                    // Add your navigation or action logic here
-                  },
+                  onPressed: () {},
                   color: Colors.black,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -228,11 +213,9 @@ class _SingleBanner extends StatelessWidget {
             ),
             Align(
               alignment: Alignment.bottomRight,
-              // Dynamic image
               child: Image.asset(
                 banner.imagePath,
                 height: size.height * 0.19,
-                // Add a fallback for the image if it fails to load
                 errorBuilder: (context, error, stackTrace) {
                   return SizedBox(
                     height: size.height * 0.19,

@@ -47,7 +47,7 @@ List<Model> fashionmodel = [
     description:
         "Experience high-quality sound with these comfortable and stylish headphones, perfect for music lovers on the go.",
     isCheck: false,
-    category: "Womens",
+    category: "Womans",
   ),
   Model(
     name: "Running Shoes",
@@ -56,7 +56,7 @@ List<Model> fashionmodel = [
     price: 150,
     reviews: 30,
     fcolor: [Colors.green, Colors.blue, Colors.orange],
-    sizes: ["S", "M", "L", ""], // empty size will be filtered out
+    sizes: ["S", "M", "L", ""],
     description:
         "These lightweight running shoes provide excellent support and cushioning for your daily runs and workouts.",
     isCheck: false,

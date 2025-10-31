@@ -2,6 +2,7 @@ import 'package:demoo/Utils/Color.dart';
 import 'package:demoo/models/model.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:demoo/pages/cart_page.dart';
 
 class ItemDetails extends StatefulWidget {
   final Model eComerceItems;
@@ -16,9 +17,19 @@ class ItemDetails extends StatefulWidget {
 }
 
 class _ItemDetailsState extends State<ItemDetails> {
-  int currentIndex = 0; // for the image slider dots
-  int selectedColorIndex = 0; // for the color selection highlight
-  int selectedSizeIndex = 0; // for the size selection highlight
+  int currentIndex = 0;
+  int selectedColorIndex = 0;
+  int selectedSizeIndex = 0;
+
+  void _handleAddToCart() {
+    addItemToCart(widget.eComerceItems);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('${widget.eComerceItems.name} added to cart!'),
+        duration: const Duration(seconds: 1),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,35 +44,43 @@ class _ItemDetailsState extends State<ItemDetails> {
         backgroundColor: fbackgroundColor2,
         title: const Text("Item Details"),
         actions: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              const Icon(
-                Iconsax.shopping_bag,
-                size: 28,
-              ),
-              Positioned(
-                right: -3,
-                top: -5,
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
-                    color: Colors.red,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Center(
-                    child: Text(
-                      "3",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
+          InkWell(
+            onTap: () {
+               Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const CartPage()),
+              );
+            },
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                const Icon(
+                  Iconsax.shopping_bag,
+                  size: 28,
+                ),
+                Positioned(
+                  right: -3,
+                  top: -5,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: Text(
+                        cartItems.length.toString(),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(width: 20),
         ],
@@ -127,7 +146,7 @@ class _ItemDetailsState extends State<ItemDetails> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     const Text(
-                      "Puma  ", // Replace with dynamic brand if available
+                      "Puma  ",
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         color: Colors.grey,
@@ -209,187 +228,178 @@ class _ItemDetailsState extends State<ItemDetails> {
 
 
                 /// COLOR & SIZE SELECTOR SIDE BY SIDE
-Row(
-  crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    // Color Selector
-    Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "Color",
-            style: TextStyle(
-              color: Colors.black54,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 6),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: widget.eComerceItems.fcolor.asMap().entries.map((entry) {
-                final index = entry.key;
-                final color = entry.value;
-                return Padding(
-                  padding: const EdgeInsets.only(right: 10),
-                  child: InkWell(
-                    onTap: () {
-                      setState(() {
-                        selectedColorIndex = index;
-                      });
-                    },
-                    child: CircleAvatar(
-                      radius: 18,
-                      backgroundColor: color,
-                      child: index == selectedColorIndex
-                          ? const Icon(Icons.check, color: Colors.white, size: 16)
-                          : null,
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-        ],
-      ),
-    ),
-
-    const SizedBox(width: 20), // space between color and size
-
-    // Size Selector
-    Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "Size",
-            style: TextStyle(
-              color: Colors.black54,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 6),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: availableSizes.asMap().entries.map((entry) {
-                final index = entry.key;
-                final String sizeText = entry.value;
-
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedSizeIndex = index;
-                    });
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.only(right: 10),
-                    height: 35,
-                    width: 35,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: selectedSizeIndex == index
-                          ? Colors.black
-                          : Colors.white,
-                      border: Border.all(
-                        color: selectedSizeIndex == index
-                            ? Colors.black
-                            : Colors.black12,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Color Selector
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            "Color",
+                            style: TextStyle(
+                              color: Colors.black54,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: widget.eComerceItems.fcolor.asMap().entries.map((entry) {
+                                final index = entry.key;
+                                final color = entry.value;
+                                return Padding(
+                                  padding: const EdgeInsets.only(right: 10),
+                                  child: InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        selectedColorIndex = index;
+                                      });
+                                    },
+                                    child: CircleAvatar(
+                                      radius: 18,
+                                      backgroundColor: color,
+                                      child: index == selectedColorIndex
+                                          ? const Icon(Icons.check, color: Colors.white, size: 16)
+                                          : null,
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    child: Center(
-                      child: Text(
-                        sizeText,
-                        style: TextStyle(
-                          color: selectedSizeIndex == index
-                              ? Colors.white
-                              : Colors.black,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
+
+                    const SizedBox(width: 20), // space between color and size
+
+                    // Size Selector
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            "Size",
+                            style: TextStyle(
+                              color: Colors.black54,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: availableSizes.asMap().entries.map((entry) {
+                                final index = entry.key;
+                                final String sizeText = entry.value;
+
+                                return GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      selectedSizeIndex = index;
+                                    });
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.only(right: 10),
+                                    height: 35,
+                                    width: 35,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: selectedSizeIndex == index
+                                          ? Colors.black
+                                          : Colors.white,
+                                      border: Border.all(
+                                        color: selectedSizeIndex == index
+                                            ? Colors.black
+                                            : Colors.black12,
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        sizeText,
+                                        style: TextStyle(
+                                          color: selectedSizeIndex == index
+                                              ? Colors.white
+                                              : Colors.black,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-        ],
-      ),
-    ),
-  ],
-),
+                  ],
+                ),
 
               ],
             ),
           ),
         ],
       ),
-//------------------------------------------------------------------------
     floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-floatingActionButton: FloatingActionButton.extended(
-  onPressed: () {},
-  backgroundColor: Colors.white,
-  elevation: 0, // Add shadow for better visibility
-  label: SizedBox(
-    width: size.width * 0.9,
-    child: Row(
-      children: [
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.black),
-              borderRadius: BorderRadius.circular(10), // Add rounded corners
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(
-                  Iconsax.shopping_bag,
-                  color: Colors.black,
-                ),
-                const SizedBox(width: 5),
-                const Text(
-                  "ADD TO CART",
-                  style: TextStyle(
-                    color: Colors.black,
-                    letterSpacing: -1,
-                    fontWeight: FontWeight.w600, // Make text bolder
+    floatingActionButton: FloatingActionButton.extended(
+      onPressed: () {
+        // Only Buy Now will navigate directly. Add To Cart uses _handleAddToCart
+      },
+      backgroundColor: Colors.white,
+      elevation: 0,
+      label: SizedBox(
+        width: size.width * 0.9,
+        child: Row(
+          children: [
+            Expanded(
+              child: InkWell(
+                onTap: _handleAddToCart, // Calls ADD TO CART logic
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.black),
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 18),
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadius.circular(8), // Add rounded corners
-            ),
-            child: const Center(
-              child: Text(
-                "BUY NOW",
-                style: TextStyle(
-                  color: Colors.white,
-                  letterSpacing: -1,
-                  fontWeight: FontWeight.w600, // Make text bolder
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: const [
+                      Icon(Iconsax.shopping_bag, color: Colors.black),
+                      SizedBox(width: 5),
+                      Text("ADD TO CART", style: TextStyle(color: Colors.black, letterSpacing: -1, fontWeight: FontWeight.w600)),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Center(
+                  child: Text(
+                    "BUY NOW",
+                    style: TextStyle(
+                      color: Colors.white,
+                      letterSpacing: -1,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     ),
-  ),
-),
-//------------------------------------------------------------------------
-
-
     );
   }
 }

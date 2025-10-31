@@ -1,4 +1,3 @@
-
 import 'package:demoo/widgets/navbar.dart';
 import 'package:flutter/material.dart';
 
@@ -11,15 +10,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       title: 'STREO',
       debugShowCheckedModeBanner: false,
-      // theme: ThemeData(
-        
-      //   colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      // ),
-      home: const Navbar(title: 'STREO'),
+      home: Navbar(title: 'STREO'),
     );
   }
 }
-
